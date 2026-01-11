@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrícia Pattas | Moda & Maquiagem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .gradient-brand { background: linear-gradient(135deg, #6a0dad 0%, #4b087a 100%); }
+        .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); }
+        .drawer { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .drawer.active { transform: translateX(0); }
+        .admin-modal { display: none; }
+        .admin-modal.active { display: flex; }
+    </style>
+</head>
+<body class="bg-[#faf9ff] text-[#1a1a1a]">
+
+    <!-- Notificação de Status -->
+    <div id="status-bar" class="hidden bg-amber-500 text-white text-[10px] py-1 px-4 flex items-center justify-center gap-2 sticky top-0 z-[100]">
+        <i data-lucide="wifi-off" class="w-3 h-3"></i> 
+        <span>Modo de visualização offline. Dados locais ativos.</span>
+    </div>
+
+    <!-- Hero Header -->
+    <header class="gradient-brand text-white pt-24 pb-20 px-6 text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full -translate-x-1/2 -translate-y-1/2 blur-[100px]"></div>
+        </div>
+        
+        <h1 class="text-5xl md:text-6xl font-black tracking-tighter mb-4 italic uppercase">Patrícia Pattas</h1>
+        <p class="text-purple-200 text-sm uppercase tracking-[0.4em] font-bold">Consultoria • Moda • Maquiagem</p>
+        
+        <button onclick="toggleAdmin()" class="absolute top-8 left-8 p-2 bg-white/10 rounded-full hover:bg-white/20 transition-all">
+            <i data-lucide="settings" class="w-5 h-5 opacity-40"></i>
+        </button>
+
+        <button onclick="toggleDrawer()" class="absolute top-8 right-8 z-50 p-4 bg-[#f9dc5c] text-[#6a0dad] rounded-full shadow-2xl active:scale-90 transition-transform">
+            <i id="menu-toggle-icon" data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </header>
+
+    <!-- Navegação Fixa -->
+    <nav class="glass border-b sticky top-0 z-40 flex justify-center gap-8 md:gap-12 py-5 shadow-sm">
+        <a href="#produtos" class="text-[10px] font-black text-[#6a0dad] tracking-widest uppercase hover:opacity-60 transition-opacity">Produtos</a>
+        <a href="#servicos" class="text-[10px] font-black text-[#6a0dad] tracking-widest uppercase hover:opacity-60 transition-opacity">Serviços</a>
+        <a href="#contacto" class="text-[10px] font-black text-[#6a0dad] tracking-widest uppercase hover:opacity-60 transition-opacity">Contacto</a>
+    </nav>
+
+    <!-- Lateral: Pagamentos & Info -->
+    <div id="drawer" class="drawer fixed inset-y-0 right-0 w-80 bg-white shadow-2xl z-[60] p-10 flex flex-col">
+        <h3 class="text-[#6a0dad] font-black text-xl mb-10 border-b pb-4 flex items-center gap-3">
+            <i data-lucide="credit-card"></i> Pagamentos
+        </h3>
+        <div class="space-y-8 flex-1">
+            <div>
+                <p class="text-[10px] font-black text-gray-400 mb-2 uppercase tracking-widest">Multicaixa Express</p>
+                <div class="bg-purple-50 p-5 rounded-3xl border border-purple-100">
+                    <p id="disp-express" class="font-mono text-[#6a0dad] font-bold text-lg leading-none">926 837 464</p>
+                    <p class="text-[9px] text-purple-400 mt-2 uppercase font-bold tracking-tighter">Titular: Patrícia Pattas</p>
+                </div>
+            </div>
+            <div>
+                <p class="text-[10px] font-black text-gray-400 mb-2 uppercase tracking-widest">IBAN Angola</p>
+                <div class="bg-gray-50 p-5 rounded-3xl border border-gray-100">
+                    <p id="disp-iban" class="font-mono text-[10px] break-all leading-relaxed text-gray-600 font-bold">AO06 0000 0000 0000 0000 0</p>
+                </div>
+            </div>
+        </div>
+        <div class="pt-10 space-y-4 border-t border-gray-100">
+            <a href="https://instagram.com/patricia_pattas" target="_blank" class="flex items-center gap-3 text-xs font-bold text-gray-700 hover:text-purple-600">
+                <i data-lucide="instagram" class="w-4 h-4"></i> @patricia_pattas
+            </a>
+        </div>
+    </div>
+
+    <main class="max-w-6xl mx-auto px-6 py-20">
+        <!-- Vitrine de Produtos -->
+        <section id="produtos" class="mb-28">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-3xl font-black text-gray-900 tracking-tighter uppercase italic">A Nossa Vitrine</h2>
+                <div class="h-1 flex-1 bg-purple-100 rounded-full"></div>
+            </div>
+            <div id="grid-produtos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Injetado via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Serviços & Atendimento -->
+        <section id="servicos" class="grid lg:grid-cols-2 gap-16">
+            <div class="bg-white rounded-[3.5rem] p-10 md:p-16 shadow-xl border border-purple-50">
+                <div class="flex items-center gap-4 mb-10 text-[#6a0dad]">
+                    <i data-lucide="sparkles" class="w-8 h-8"></i>
+                    <h2 class="text-3xl font-black tracking-tighter uppercase italic">Serviços & Make</h2>
+                </div>
+                <div id="lista-servicos" class="space-y-10">
+                    <!-- Injetado via JavaScript -->
+                </div>
+            </div>
+
+            <div class="space-y-10">
+                <!-- Card de Zonas -->
+                <div class="gradient-brand rounded-[3.5rem] p-10 text-white shadow-2xl relative overflow-hidden">
+                    <i data-lucide="map" class="absolute -bottom-6 -right-6 w-40 h-40 opacity-10"></i>
+                    <h3 class="text-2xl font-black mb-8 uppercase tracking-tight">Atendimento & Zonas</h3>
+                    <div class="space-y-8">
+                        <div>
+                            <p class="text-[10px] font-bold text-purple-200 uppercase mb-1 tracking-widest">Cidade de Luanda</p>
+                            <p id="disp-cidade" class="text-xl font-bold italic">22.000 - 35.000 KZ</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-purple-200 uppercase mb-1 tracking-widest">Zonas Periféricas</p>
+                            <p id="disp-zonas" class="text-xl font-bold italic">35.000 KZ</p>
+                            <p class="text-[9px] text-purple-300 mt-2 font-medium italic">* Inclui Zango, Viana, Benfica e Kilamba.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card de Contacto -->
+                <div id="contacto" class="bg-[#f9dc5c] rounded-[3.5rem] p-10 flex flex-col items-center text-center shadow-lg border-4 border-white">
+                    <h3 class="text-[#6a0dad] font-black text-xl mb-3 uppercase italic tracking-tighter">Agende a sua sessão</h3>
+                    <p class="text-[#6a0dad] text-xs font-semibold mb-8 opacity-70">Clique abaixo para falar diretamente no WhatsApp</p>
+                    <a id="btn-whatsapp" href="https://wa.me/244926837464" target="_blank" class="bg-[#6a0dad] text-white px-12 py-5 rounded-3xl font-black text-xs tracking-[0.2em] shadow-2xl flex items-center gap-3 hover:scale-105 transition-transform active:scale-95">
+                        <i data-lucide="message-square" class="w-4 h-4"></i> WHATSAPP AGORA
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chat Inteligente -->
+    <div class="fixed bottom-8 right-8 z-50">
+        <div id="chat-ui" class="hidden bg-white w-80 rounded-[2.5rem] shadow-2xl border-4 border-purple-100 mb-4 overflow-hidden flex flex-col">
+            <div class="gradient-brand p-5 text-white text-[10px] font-black tracking-widest flex justify-between items-center">
+                <span>ASSISTENTE PATRÍCIA</span>
+                <button onclick="toggleChat()"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="chat-log" class="h-64 overflow-y-auto p-5 space-y-4 bg-gray-50/50 text-[11px] font-medium leading-relaxed">
+                <div class="bg-white p-4 rounded-[1.5rem] shadow-sm border border-gray-100 mr-10">Olá! Como posso ajudar no seu pedido hoje?</div>
+            </div>
+            <div class="p-4 border-t bg-white flex flex-col gap-2">
+                <button onclick="askChat('precos')" class="text-[10px] bg-purple-50 text-[#6a0dad] p-3 rounded-2xl text-left font-black">Preços de Maquiagem?</button>
+                <button onclick="askChat('pagamento')" class="text-[10px] bg-purple-50 text-[#6a0dad] p-3 rounded-2xl text-left font-black">Quais as formas de pagamento?</button>
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="gradient-brand text-white p-5 rounded-full shadow-2xl border-4 border-white active:scale-90 transition-all group">
+            <i data-lucide="message-circle" class="w-7 h-7 group-hover:rotate-12 transition-transform"></i>
+        </button>
+    </div>
+
+    <!-- Painel Admin -->
+    <div id="modal-admin" class="admin-modal fixed inset-0 bg-black/70 backdrop-blur-md z-[100] items-center justify-center p-6">
+        <div class="bg-white w-full max-w-3xl h-[85vh] rounded-[3rem] overflow-hidden flex flex-col shadow-2xl">
+            <div class="p-8 border-b flex justify-between items-center bg-gray-50">
+                <div>
+                    <h2 class="font-black text-2xl tracking-tighter uppercase italic">Gestão de Conteúdo</h2>
+                    <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Painel Administrativo Patrícia Pattas</p>
+                </div>
+                <button onclick="toggleAdmin()" class="p-3 hover:bg-gray-200 rounded-full transition-colors"><i data-lucide="x"></i></button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto p-10 space-y-12">
+                <!-- Editor de Produtos -->
+                <section>
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xs font-black text-purple-600 tracking-widest uppercase italic">Produtos em Destaque</h3>
+                        <button onclick="addProd()" class="bg-purple-600 text-white px-6 py-2 rounded-full text-[10px] font-black tracking-widest">+ ADICIONAR</button>
+                    </div>
+                    <div id="admin-prod-list" class="space-y-4"></div>
+                </section>
+
+                <!-- Editor Financeiro & Contacto -->
+                <section class="bg-purple-50 p-8 rounded-[2.5rem] border-2 border-purple-100">
+                    <h3 class="text-xs font-black text-purple-600 tracking-widest uppercase mb-8">Informações de Checkout</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-1">
+                            <label class="text-[9px] font-black text-purple-400 ml-2 uppercase">Express Mobile</label>
+                            <input id="input-express" class="text-xs border-2 border-purple-100 p-4 rounded-2xl w-full outline-none font-bold">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[9px] font-black text-purple-400 ml-2 uppercase">WhatsApp (Sem +)</label>
+                            <input id="input-wa" class="text-xs border-2 border-purple-100 p-4 rounded-2xl w-full outline-none font-bold">
+                        </div>
+                        <div class="md:col-span-2 space-y-1">
+                            <label class="text-[9px] font-black text-purple-400 ml-2 uppercase">IBAN Angola</label>
+                            <textarea id="input-iban" class="text-xs border-2 border-purple-100 p-4 rounded-2xl w-full h-24 outline-none font-bold resize-none"></textarea>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="p-8 border-t bg-white">
+                <button onclick="saveChanges()" class="w-full gradient-brand text-white py-5 rounded-[2rem] font-black text-xs tracking-[0.3em] shadow-2xl active:scale-[0.98] transition-all">
+                    GUARDAR TODA A INFORMAÇÃO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts Firebase e Lógica -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // DADOS REAIS RECUPERADOS
+        const DATA_ORIGINAL = {
+            produtos: [
+                { id: 1, nome: 'Conjunto Crochê Praia (Top + Saia)', preco: '25.000', img: 'https://images.unsplash.com/photo-1621335829175-95f437384d7c?w=600' },
+                { id: 2, nome: 'Conjunto de Saia/Calça Elegante', preco: '30.000', img: 'https://images.unsplash.com/photo-1596462502278-27bfac4033c8?w=600' },
+                { id: 3, nome: 'Vestido Versátil Patrícia', preco: '28.000', img: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=600' },
+                { id: 4, nome: 'Acessórios Artesanais Luxo', preco: '12.000', img: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600' }
+            ],
+            servicos: [
+                { id: 1, nome: 'Consultoria Comercial', desc: 'Organização de stock, precificação estratégica e divulgação de moda.', preco: 'Sob Consulta' },
+                { id: 2, nome: 'Maquiagem Social', desc: 'Acabamento profissional para eventos, festas e ocasiões especiais.', preco: '22.000' },
+                { id: 3, nome: 'Maquiagem Noiva / Gala', desc: 'Produção exclusiva com atendimento personalizado e materiais premium.', preco: '35.000' }
+            ],
+            pagamentos: { 
+                express: '926 837 464', 
+                iban: 'AO06 0000 0000 0000 0000 0',
+                wa: '244926837464' 
+            },
+            precosMake: { 
+                cidade: '22.000 - 35.000', 
+                zonas: '35.000' 
+            }
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'patricia-pattas-official-v1';
+        let state = { ...DATA_ORIGINAL };
+        let db;
+
+        async function start() {
+            try {
+                const config = JSON.parse(__firebase_config);
+                const app = initializeApp(config);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'siteContent');
+                        onSnapshot(ref, (snap) => {
+                            if (snap.exists()) {
+                                state = snap.data();
+                                syncUI();
+                            } else {
+                                setDoc(ref, DATA_ORIGINAL);
+                                syncUI();
+                            }
+                        }, () => {
+                            document.getElementById('status-bar').classList.remove('hidden');
+                            syncUI();
+                        });
+                    }
+                });
+            } catch (e) {
+                console.warn("Firebase fallthrough to Local Data");
+                syncUI();
+            }
+        }
+
+        function syncUI() {
+            // Render Produtos
+            const grid = document.getElementById('grid-produtos');
+            grid.innerHTML = state.produtos.map(p => `
+                <div class="bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100 group">
+                    <div class="h-80 bg-gray-100 relative overflow-hidden">
+                        <img src="${p.img}" alt="${p.nome}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" onerror="this.src='https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=500'">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-bold text-lg text-gray-800 leading-tight mb-2 h-12 overflow-hidden">${p.nome}</h3>
+                        <div class="flex justify-between items-center mt-6">
+                            <p class="text-[#6a0dad] font-black text-2xl tracking-tighter">${p.preco} <span class="text-[10px] text-gray-400 font-bold uppercase ml-1">KZ</span></p>
+                            <a href="https://wa.me/${state.pagamentos.wa}?text=Olá, tenho interesse no produto: ${p.nome}" target="_blank" class="bg-[#f9dc5c] text-[#6a0dad] p-4 rounded-2xl shadow-lg hover:shadow-[#f9dc5c]/40 transition-shadow">
+                                <i data-lucide="shopping-bag"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render Serviços
+            const sList = document.getElementById('lista-servicos');
+            sList.innerHTML = state.servicos.map(s => `
+                <div class="group">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-black text-gray-800 uppercase tracking-tighter">${s.nome}</h4>
+                        <span class="bg-purple-50 text-[#6a0dad] px-3 py-1 rounded-full font-black text-[10px] whitespace-nowrap">${s.preco} KZ</span>
+                    </div>
+                    <p class="text-xs text-gray-500 leading-relaxed font-medium">${s.desc}</p>
+                    <div class="w-full h-[1px] bg-gray-100 mt-8 group-last:hidden"></div>
+                </div>
+            `).join('');
+
+            // Sync Displays
+            document.getElementById('disp-express').innerText = state.pagamentos.express;
+            document.getElementById('disp-iban').innerText = state.pagamentos.iban;
+            document.getElementById('disp-cidade').innerText = state.precosMake.cidade + " KZ";
+            document.getElementById('disp-zonas').innerText = state.precosMake.zonas + " KZ";
+            document.getElementById('btn-whatsapp').href = `https://wa.me/${state.pagamentos.wa}`;
+
+            // Sync Inputs
+            document.getElementById('input-express').value = state.pagamentos.express;
+            document.getElementById('input-wa').value = state.pagamentos.wa;
+            document.getElementById('input-iban').value = state.pagamentos.iban;
+
+            lucide.createIcons();
+            syncAdminList();
+        }
+
+        window.addProd = () => {
+            state.produtos.unshift({ id: Date.now(), nome: 'Nova Peça', preco: '0', img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=500' });
+            syncAdminList();
+        };
+
+        window.delProd = (id) => {
+            state.produtos = state.produtos.filter(p => p.id !== id);
+            syncAdminList();
+        };
+
+        function syncAdminList() {
+            const list = document.getElementById('admin-prod-list');
+            list.innerHTML = state.produtos.map((p, i) => `
+                <div class="flex flex-wrap md:flex-nowrap gap-4 items-center bg-gray-50 p-4 rounded-3xl border border-gray-100">
+                    <img src="${p.img}" class="w-10 h-10 rounded-xl object-cover">
+                    <input class="text-[11px] border p-3 rounded-xl flex-1 font-bold outline-none focus:ring-2 ring-purple-200" value="${p.nome}" onchange="updateProdVal(${i}, 'nome', this.value)">
+                    <input class="text-[11px] border p-3 rounded-xl w-28 font-black text-purple-600 outline-none focus:ring-2 ring-purple-200" value="${p.preco}" onchange="updateProdVal(${i}, 'preco', this.value)">
+                    <button onclick="delProd(${p.id})" class="text-red-400 p-2 hover:bg-red-50 rounded-full transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        window.updateProdVal = (idx, key, val) => state.produtos[idx][key] = val;
+
+        window.saveChanges = async () => {
+            state.pagamentos.express = document.getElementById('input-express').value;
+            state.pagamentos.wa = document.getElementById('input-wa').value;
+            state.pagamentos.iban = document.getElementById('input-iban').value;
+
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'siteContent');
+                await setDoc(ref, state);
+                toggleAdmin();
+                syncUI();
+            } catch (e) {
+                alert("Erro ao conectar ao servidor. Tente novamente.");
+            }
+        };
+
+        window.askChat = (type) => {
+            const log = document.getElementById('chat-log');
+            const q = type === 'precos' ? 'Preços de Make?' : 'Como pagar?';
+            const a = type === 'precos' 
+                ? `Maquiagem na Cidade: ${state.precosMake.cidade} KZ. Zonas Periféricas: ${state.precosMake.zonas} KZ (Inclui Zango/Viana).` 
+                : `Aceitamos Multicaixa Express: ${state.pagamentos.express}.`;
+            
+            log.innerHTML += `<div class="bg-purple-600 text-white font-black p-4 rounded-[1.5rem] self-end ml-10 shadow-md">${q}</div>`;
+            setTimeout(() => {
+                log.innerHTML += `<div class="bg-white p-4 rounded-[1.5rem] shadow-sm border border-gray-100 mr-10">${a}</div>`;
+                log.scrollTop = log.scrollHeight;
+            }, 400);
+        };
+
+        // UI HELPERS
+        window.toggleAdmin = () => document.getElementById('modal-admin').classList.toggle('active');
+        window.toggleChat = () => document.getElementById('chat-ui').classList.toggle('hidden');
+        window.toggleDrawer = () => {
+            const dr = document.getElementById('drawer');
+            dr.classList.toggle('active');
+            const icon = document.getElementById('menu-toggle-icon');
+            icon.setAttribute('data-lucide', dr.classList.contains('active') ? 'x' : 'menu');
+            lucide.createIcons();
+        };
+
+        window.addEventListener('load', start);
+    </script>
+</body>
+</html>
+
